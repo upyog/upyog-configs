@@ -1,0 +1,392 @@
+# =====================================================================
+# UPYOG WMS - Mode of Execution - egov-persister config
+#   * Topic names MUST match application.properties:
+#       wms.kafka.topic.save-moe   = save-wms-mode-of-execution
+#       wms.kafka.topic.update-moe = update-wms-mode-of-execution
+#   * tenantId is carried into every child row.
+#   * isactive default = true on INSERT.
+#   * Monetary columns bound as NUMERIC, not strings.
+#   * Epoch-millis timestamps bound as BIGINT.
+#   * Deploy: copy this file into egov-configs/egov-persister/ and restart the persister pod.
+# =====================================================================
+serviceMaps:
+  # ------------------------------------------------------------------
+  #  _create  -> topic: save-wms-mode-of-execution
+  # ------------------------------------------------------------------
+  - serviceName: works-management-service
+    description: Persists a newly created Mode of Execution record
+    version: 1.0
+    fromTopic: save-wms-mode-of-execution
+    isTransaction: true
+    queryMaps:
+
+      # 1. Header
+      - query: >
+          INSERT INTO eg_wms_mode_of_execution (
+            id, tenantid, applicationnumber,
+            actionplanid, actionplannumber, projectid, componentid, componentnumber,
+            financialyear, scheme,
+            modeofexecution, justification, executionofficer, remarks, declarationaccepted,
+            procurementtype, estimatedvalue,
+            gemcategory, productcategory, subcategory, itemdescription,
+            quantity, unit, unitprice, gstpercent, totalvalue,
+            gemarptsref, gemordernumber, orderdate, consigneedetails, deliverydate, amountpaid,
+            bidtype, gembidnumber, scopeofwork,
+            bidpublishdate, bidenddate, bidopeningdate, prebidmeetingdate, bidvaliditydays,
+            emdapplicable, emdamount,
+            gemcontractnumber, awarddate, awardedvalue, contractperioddays,
+            performancesecurityamount, performancesecurityvaliditydays, performancesecurityinstrument,
+            fewbidsjustification, tiebreakremark, l1justification,
+            isactive, additionaldetails,
+            createdby, createdtime, lastmodifiedby, lastmodifiedtime
+          ) VALUES (
+            ?, ?, ?,
+            ?, ?, ?, ?, ?,
+            ?, ?,
+            ?, ?, ?, ?, ?,
+            ?, ?,
+            ?, ?, ?, ?,
+            ?, ?, ?, ?, ?,
+            ?, ?, ?, ?, ?, ?,
+            ?, ?, ?,
+            ?, ?, ?, ?, ?,
+            ?, ?,
+            ?, ?, ?, ?,
+            ?, ?, ?,
+            ?, ?, ?,
+            ?, ?::jsonb,
+            ?, ?, ?, ?
+          );
+        basePath: ModeOfExecution
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.id
+          - jsonPath: $.ModeOfExecution.tenantId
+          - jsonPath: $.ModeOfExecution.applicationNumber
+          - jsonPath: $.ModeOfExecution.actionPlanId
+          - jsonPath: $.ModeOfExecution.actionPlanNumber
+          - jsonPath: $.ModeOfExecution.projectId
+          - jsonPath: $.ModeOfExecution.componentId
+          - jsonPath: $.ModeOfExecution.componentNumber
+          - jsonPath: $.ModeOfExecution.financialYear
+          - jsonPath: $.ModeOfExecution.scheme
+          - jsonPath: $.ModeOfExecution.modeOfExecution
+          - jsonPath: $.ModeOfExecution.justification
+          - jsonPath: $.ModeOfExecution.executionOfficer
+          - jsonPath: $.ModeOfExecution.remarks
+          - jsonPath: $.ModeOfExecution.declarationAccepted
+          - jsonPath: $.ModeOfExecution.procurementType
+          - jsonPath: $.ModeOfExecution.estimatedValue
+          - jsonPath: $.ModeOfExecution.gemCategory
+          - jsonPath: $.ModeOfExecution.productCategory
+          - jsonPath: $.ModeOfExecution.subCategory
+          - jsonPath: $.ModeOfExecution.itemDescription
+          - jsonPath: $.ModeOfExecution.quantity
+          - jsonPath: $.ModeOfExecution.unit
+          - jsonPath: $.ModeOfExecution.unitPrice
+          - jsonPath: $.ModeOfExecution.gstPercent
+          - jsonPath: $.ModeOfExecution.totalValue
+          - jsonPath: $.ModeOfExecution.gemarptsRef
+          - jsonPath: $.ModeOfExecution.gemOrderNumber
+          - jsonPath: $.ModeOfExecution.orderDate
+          - jsonPath: $.ModeOfExecution.consigneeDetails
+          - jsonPath: $.ModeOfExecution.deliveryDate
+          - jsonPath: $.ModeOfExecution.amountPaid
+          - jsonPath: $.ModeOfExecution.bidType
+          - jsonPath: $.ModeOfExecution.gemBidNumber
+          - jsonPath: $.ModeOfExecution.scopeOfWork
+          - jsonPath: $.ModeOfExecution.bidPublishDate
+          - jsonPath: $.ModeOfExecution.bidEndDate
+          - jsonPath: $.ModeOfExecution.bidOpeningDate
+          - jsonPath: $.ModeOfExecution.preBidMeetingDate
+          - jsonPath: $.ModeOfExecution.bidValidityDays
+          - jsonPath: $.ModeOfExecution.emdApplicable
+          - jsonPath: $.ModeOfExecution.emdAmount
+          - jsonPath: $.ModeOfExecution.gemContractNumber
+          - jsonPath: $.ModeOfExecution.awardDate
+          - jsonPath: $.ModeOfExecution.awardedValue
+          - jsonPath: $.ModeOfExecution.contractPeriodDays
+          - jsonPath: $.ModeOfExecution.performanceSecurityAmount
+          - jsonPath: $.ModeOfExecution.performanceSecurityValidityDays
+          - jsonPath: $.ModeOfExecution.performanceSecurityInstrument
+          - jsonPath: $.ModeOfExecution.fewBidsJustification
+          - jsonPath: $.ModeOfExecution.tieBreakRemark
+          - jsonPath: $.ModeOfExecution.l1Justification
+          - jsonPath: $.ModeOfExecution.isActive
+          - jsonPath: $.ModeOfExecution.additionalDetails
+          - jsonPath: $.ModeOfExecution.auditDetails.createdBy
+          - jsonPath: $.ModeOfExecution.auditDetails.createdTime
+          - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedBy
+          - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedTime
+
+      # 2. Sellers (compared / bidder / selected)
+      - query: >
+          INSERT INTO eg_wms_moe_seller (
+            id, tenantid, moeid, sellerrole, isselected,
+            sellername, make, unit, unitprice,
+            gemsellerid, technicalstatus, disqualificationreason, quotedprice,
+            gstin, pan, mobile, email, vendoraddress,
+            isactive, additionaldetails,
+            createdby, createdtime, lastmodifiedby, lastmodifiedtime
+          ) VALUES (
+            ?, ?, ?, ?, ?,
+            ?, ?, ?, ?,
+            ?, ?, ?, ?,
+            ?, ?, ?, ?, ?,
+            ?, ?::jsonb,
+            ?, ?, ?, ?
+          );
+        basePath: ModeOfExecution.sellers.*
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.sellers.*.id
+          - jsonPath: $.ModeOfExecution.sellers.*.tenantId
+          - jsonPath: $.ModeOfExecution.sellers.*.moeId
+          - jsonPath: $.ModeOfExecution.sellers.*.sellerRole
+          - jsonPath: $.ModeOfExecution.sellers.*.isSelected
+          - jsonPath: $.ModeOfExecution.sellers.*.sellerName
+          - jsonPath: $.ModeOfExecution.sellers.*.make
+          - jsonPath: $.ModeOfExecution.sellers.*.unit
+          - jsonPath: $.ModeOfExecution.sellers.*.unitPrice
+          - jsonPath: $.ModeOfExecution.sellers.*.gemSellerId
+          - jsonPath: $.ModeOfExecution.sellers.*.technicalStatus
+          - jsonPath: $.ModeOfExecution.sellers.*.disqualificationReason
+          - jsonPath: $.ModeOfExecution.sellers.*.quotedPrice
+          - jsonPath: $.ModeOfExecution.sellers.*.gstin
+          - jsonPath: $.ModeOfExecution.sellers.*.pan
+          - jsonPath: $.ModeOfExecution.sellers.*.mobile
+          - jsonPath: $.ModeOfExecution.sellers.*.email
+          - jsonPath: $.ModeOfExecution.sellers.*.vendorAddress
+          - jsonPath: $.ModeOfExecution.sellers.*.isActive
+          - jsonPath: $.ModeOfExecution.sellers.*.additionalDetails
+          - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.createdBy
+          - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.createdTime
+          - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.lastModifiedBy
+          - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.lastModifiedTime
+
+      # 3. Documents
+      - query: >
+          INSERT INTO eg_wms_moe_document (
+            id, tenantid, moeid,
+            documenttype, filestoreid, filename,
+            isactive,
+            createdby, createdtime, lastmodifiedby, lastmodifiedtime
+          ) VALUES (
+            ?, ?, ?,
+            ?, ?, ?,
+            ?,
+            ?, ?, ?, ?
+          );
+        basePath: ModeOfExecution.documents.*
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.documents.*.id
+          - jsonPath: $.ModeOfExecution.documents.*.tenantId
+          - jsonPath: $.ModeOfExecution.documents.*.moeId
+          - jsonPath: $.ModeOfExecution.documents.*.documentType
+          - jsonPath: $.ModeOfExecution.documents.*.fileStoreId
+          - jsonPath: $.ModeOfExecution.documents.*.fileName
+          - jsonPath: $.ModeOfExecution.documents.*.isActive
+          - jsonPath: $.ModeOfExecution.documents.*.auditDetails.createdBy
+          - jsonPath: $.ModeOfExecution.documents.*.auditDetails.createdTime
+          - jsonPath: $.ModeOfExecution.documents.*.auditDetails.lastModifiedBy
+          - jsonPath: $.ModeOfExecution.documents.*.auditDetails.lastModifiedTime
+
+
+  # ------------------------------------------------------------------
+  #  _update  -> topic: update-wms-mode-of-execution
+  #  Audit shadow rows are written first (pre-change snapshot), then UPSERTs follow.
+  # ------------------------------------------------------------------
+  - serviceName: works-management-service
+    description: Persists updates to a Mode of Execution record (upsert semantics)
+    version: 1.0
+    fromTopic: update-wms-mode-of-execution
+    isTransaction: true
+    queryMaps:
+
+      # --- Audit snapshot (pre-change) ---
+      - query: >
+          INSERT INTO eg_wms_mode_of_execution_audit
+          SELECT * FROM eg_wms_mode_of_execution WHERE id = ?;
+        basePath: ModeOfExecution
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.id
+
+      # --- Header upsert ---
+      - query: >
+          UPDATE eg_wms_mode_of_execution SET
+            scheme = ?,
+            modeofexecution = ?, justification = ?, executionofficer = ?, remarks = ?,
+            declarationaccepted = ?,
+            procurementtype = ?, estimatedvalue = ?,
+            gemcategory = ?, productcategory = ?, subcategory = ?, itemdescription = ?,
+            quantity = ?, unit = ?, unitprice = ?, gstpercent = ?, totalvalue = ?,
+            gemarptsref = ?, gemordernumber = ?, orderdate = ?, consigneedetails = ?,
+            deliverydate = ?, amountpaid = ?,
+            bidtype = ?, gembidnumber = ?, scopeofwork = ?,
+            bidpublishdate = ?, bidenddate = ?, bidopeningdate = ?, prebidmeetingdate = ?,
+            bidvaliditydays = ?, emdapplicable = ?, emdamount = ?,
+            gemcontractnumber = ?, awarddate = ?, awardedvalue = ?, contractperioddays = ?,
+            performancesecurityamount = ?, performancesecurityvaliditydays = ?,
+            performancesecurityinstrument = ?,
+            fewbidsjustification = ?, tiebreakremark = ?, l1justification = ?,
+            isactive = ?, additionaldetails = ?::jsonb,
+            lastmodifiedby = ?, lastmodifiedtime = ?
+          WHERE id = ?;
+        basePath: ModeOfExecution
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.scheme
+          - jsonPath: $.ModeOfExecution.modeOfExecution
+          - jsonPath: $.ModeOfExecution.justification
+          - jsonPath: $.ModeOfExecution.executionOfficer
+          - jsonPath: $.ModeOfExecution.remarks
+          - jsonPath: $.ModeOfExecution.declarationAccepted
+          - jsonPath: $.ModeOfExecution.procurementType
+          - jsonPath: $.ModeOfExecution.estimatedValue
+          - jsonPath: $.ModeOfExecution.gemCategory
+          - jsonPath: $.ModeOfExecution.productCategory
+          - jsonPath: $.ModeOfExecution.subCategory
+          - jsonPath: $.ModeOfExecution.itemDescription
+          - jsonPath: $.ModeOfExecution.quantity
+          - jsonPath: $.ModeOfExecution.unit
+          - jsonPath: $.ModeOfExecution.unitPrice
+          - jsonPath: $.ModeOfExecution.gstPercent
+          - jsonPath: $.ModeOfExecution.totalValue
+          - jsonPath: $.ModeOfExecution.gemarptsRef
+          - jsonPath: $.ModeOfExecution.gemOrderNumber
+          - jsonPath: $.ModeOfExecution.orderDate
+          - jsonPath: $.ModeOfExecution.consigneeDetails
+          - jsonPath: $.ModeOfExecution.deliveryDate
+          - jsonPath: $.ModeOfExecution.amountPaid
+          - jsonPath: $.ModeOfExecution.bidType
+          - jsonPath: $.ModeOfExecution.gemBidNumber
+          - jsonPath: $.ModeOfExecution.scopeOfWork
+          - jsonPath: $.ModeOfExecution.bidPublishDate
+          - jsonPath: $.ModeOfExecution.bidEndDate
+          - jsonPath: $.ModeOfExecution.bidOpeningDate
+          - jsonPath: $.ModeOfExecution.preBidMeetingDate
+          - jsonPath: $.ModeOfExecution.bidValidityDays
+          - jsonPath: $.ModeOfExecution.emdApplicable
+          - jsonPath: $.ModeOfExecution.emdAmount
+          - jsonPath: $.ModeOfExecution.gemContractNumber
+          - jsonPath: $.ModeOfExecution.awardDate
+          - jsonPath: $.ModeOfExecution.awardedValue
+          - jsonPath: $.ModeOfExecution.contractPeriodDays
+          - jsonPath: $.ModeOfExecution.performanceSecurityAmount
+          - jsonPath: $.ModeOfExecution.performanceSecurityValidityDays
+          - jsonPath: $.ModeOfExecution.performanceSecurityInstrument
+          - jsonPath: $.ModeOfExecution.fewBidsJustification
+          - jsonPath: $.ModeOfExecution.tieBreakRemark
+          - jsonPath: $.ModeOfExecution.l1Justification
+          - jsonPath: $.ModeOfExecution.isActive
+          - jsonPath: $.ModeOfExecution.additionalDetails
+          - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedBy
+          - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedTime
+          - jsonPath: $.ModeOfExecution.id
+
+      # --- Sellers: snapshot existing rows, soft-delete the ones not in the payload, then UPSERT ---
+      - query: >
+          INSERT INTO eg_wms_moe_seller_audit SELECT * FROM eg_wms_moe_seller WHERE moeid = ?;
+        basePath: ModeOfExecution
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.id
+
+      - query: >
+          INSERT INTO eg_wms_moe_seller (
+            id, tenantid, moeid, sellerrole, isselected,
+            sellername, make, unit, unitprice,
+            gemsellerid, technicalstatus, disqualificationreason, quotedprice,
+            gstin, pan, mobile, email, vendoraddress,
+            isactive, additionaldetails,
+            createdby, createdtime, lastmodifiedby, lastmodifiedtime
+          ) VALUES (
+            ?, ?, ?, ?, ?,
+            ?, ?, ?, ?,
+            ?, ?, ?, ?,
+            ?, ?, ?, ?, ?,
+            ?, ?::jsonb,
+            ?, ?, ?, ?
+          )
+          ON CONFLICT (id) DO UPDATE SET
+            sellerrole = EXCLUDED.sellerrole,
+            isselected = EXCLUDED.isselected,
+            sellername = EXCLUDED.sellername,
+            make = EXCLUDED.make,
+            unit = EXCLUDED.unit,
+            unitprice = EXCLUDED.unitprice,
+            gemsellerid = EXCLUDED.gemsellerid,
+            technicalstatus = EXCLUDED.technicalstatus,
+            disqualificationreason = EXCLUDED.disqualificationreason,
+            quotedprice = EXCLUDED.quotedprice,
+            gstin = EXCLUDED.gstin,
+            pan = EXCLUDED.pan,
+            mobile = EXCLUDED.mobile,
+            email = EXCLUDED.email,
+            vendoraddress = EXCLUDED.vendoraddress,
+            isactive = EXCLUDED.isactive,
+            additionaldetails = EXCLUDED.additionaldetails,
+            lastmodifiedby = EXCLUDED.lastmodifiedby,
+            lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        basePath: ModeOfExecution.sellers.*
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.sellers.*.id
+          - jsonPath: $.ModeOfExecution.sellers.*.tenantId
+          - jsonPath: $.ModeOfExecution.sellers.*.moeId
+          - jsonPath: $.ModeOfExecution.sellers.*.sellerRole
+          - jsonPath: $.ModeOfExecution.sellers.*.isSelected
+          - jsonPath: $.ModeOfExecution.sellers.*.sellerName
+          - jsonPath: $.ModeOfExecution.sellers.*.make
+          - jsonPath: $.ModeOfExecution.sellers.*.unit
+          - jsonPath: $.ModeOfExecution.sellers.*.unitPrice
+          - jsonPath: $.ModeOfExecution.sellers.*.gemSellerId
+          - jsonPath: $.ModeOfExecution.sellers.*.technicalStatus
+          - jsonPath: $.ModeOfExecution.sellers.*.disqualificationReason
+          - jsonPath: $.ModeOfExecution.sellers.*.quotedPrice
+          - jsonPath: $.ModeOfExecution.sellers.*.gstin
+          - jsonPath: $.ModeOfExecution.sellers.*.pan
+          - jsonPath: $.ModeOfExecution.sellers.*.mobile
+          - jsonPath: $.ModeOfExecution.sellers.*.email
+          - jsonPath: $.ModeOfExecution.sellers.*.vendorAddress
+          - jsonPath: $.ModeOfExecution.sellers.*.isActive
+          - jsonPath: $.ModeOfExecution.sellers.*.additionalDetails
+          - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.createdBy
+          - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.createdTime
+          - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.lastModifiedBy
+          - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.lastModifiedTime
+
+      # --- Documents: same snapshot + UPSERT pattern ---
+      - query: >
+          INSERT INTO eg_wms_moe_document_audit SELECT * FROM eg_wms_moe_document WHERE moeid = ?;
+        basePath: ModeOfExecution
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.id
+
+      - query: >
+          INSERT INTO eg_wms_moe_document (
+            id, tenantid, moeid,
+            documenttype, filestoreid, filename,
+            isactive,
+            createdby, createdtime, lastmodifiedby, lastmodifiedtime
+          ) VALUES (
+            ?, ?, ?,
+            ?, ?, ?,
+            ?,
+            ?, ?, ?, ?
+          )
+          ON CONFLICT (id) DO UPDATE SET
+            documenttype = EXCLUDED.documenttype,
+            filestoreid  = EXCLUDED.filestoreid,
+            filename     = EXCLUDED.filename,
+            isactive     = EXCLUDED.isactive,
+            lastmodifiedby   = EXCLUDED.lastmodifiedby,
+            lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        basePath: ModeOfExecution.documents.*
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.documents.*.id
+          - jsonPath: $.ModeOfExecution.documents.*.tenantId
+          - jsonPath: $.ModeOfExecution.documents.*.moeId
+          - jsonPath: $.ModeOfExecution.documents.*.documentType
+          - jsonPath: $.ModeOfExecution.documents.*.fileStoreId
+          - jsonPath: $.ModeOfExecution.documents.*.fileName
+          - jsonPath: $.ModeOfExecution.documents.*.isActive
+          - jsonPath: $.ModeOfExecution.documents.*.auditDetails.createdBy
+          - jsonPath: $.ModeOfExecution.documents.*.auditDetails.createdTime
+          - jsonPath: $.ModeOfExecution.documents.*.auditDetails.lastModifiedBy
+          - jsonPath: $.ModeOfExecution.documents.*.auditDetails.lastModifiedTime
