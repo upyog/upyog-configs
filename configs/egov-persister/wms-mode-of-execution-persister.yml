@@ -10,12 +10,13 @@
 #   * Deploy: copy this file into egov-configs/egov-persister/ and restart the persister pod.
 # =====================================================================
 serviceMaps:
+  serviceName: works-management-service
+  mappings:
   # ------------------------------------------------------------------
   #  _create  -> topic: save-wms-mode-of-execution
   # ------------------------------------------------------------------
-  - serviceName: works-management-service
+  - version: 1.0
     description: Persists a newly created Mode of Execution record
-    version: 1.0
     fromTopic: save-wms-mode-of-execution
     isTransaction: true
     queryMaps:
@@ -113,6 +114,8 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.l1Justification
           - jsonPath: $.ModeOfExecution.isActive
           - jsonPath: $.ModeOfExecution.additionalDetails
+            type: JSON
+            dbType: JSONB
           - jsonPath: $.ModeOfExecution.auditDetails.createdBy
           - jsonPath: $.ModeOfExecution.auditDetails.createdTime
           - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedBy
@@ -157,6 +160,8 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.sellers.*.vendorAddress
           - jsonPath: $.ModeOfExecution.sellers.*.isActive
           - jsonPath: $.ModeOfExecution.sellers.*.additionalDetails
+            type: JSON
+            dbType: JSONB
           - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.createdBy
           - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.createdTime
           - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.lastModifiedBy
@@ -194,9 +199,8 @@ serviceMaps:
   #  _update  -> topic: update-wms-mode-of-execution
   #  Audit shadow rows are written first (pre-change snapshot), then UPSERTs follow.
   # ------------------------------------------------------------------
-  - serviceName: works-management-service
+  - version: 1.0
     description: Persists updates to a Mode of Execution record (upsert semantics)
-    version: 1.0
     fromTopic: update-wms-mode-of-execution
     isTransaction: true
     queryMaps:
@@ -277,6 +281,8 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.l1Justification
           - jsonPath: $.ModeOfExecution.isActive
           - jsonPath: $.ModeOfExecution.additionalDetails
+            type: JSON
+            dbType: JSONB
           - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedBy
           - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedTime
           - jsonPath: $.ModeOfExecution.id
@@ -286,6 +292,18 @@ serviceMaps:
           INSERT INTO eg_wms_moe_seller_audit SELECT * FROM eg_wms_moe_seller WHERE moeid = ?;
         basePath: ModeOfExecution
         jsonMaps:
+          - jsonPath: $.ModeOfExecution.id
+
+      # Mark the previous child set inactive first. Rows present in the incoming
+      # payload are reactivated/updated by the UPSERT below; omitted rows stay inactive.
+      - query: >
+          UPDATE eg_wms_moe_seller
+          SET isactive = FALSE, lastmodifiedby = ?, lastmodifiedtime = ?
+          WHERE moeid = ? AND isactive = TRUE;
+        basePath: ModeOfExecution
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedBy
+          - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedTime
           - jsonPath: $.ModeOfExecution.id
 
       - query: >
@@ -346,6 +364,8 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.sellers.*.vendorAddress
           - jsonPath: $.ModeOfExecution.sellers.*.isActive
           - jsonPath: $.ModeOfExecution.sellers.*.additionalDetails
+            type: JSON
+            dbType: JSONB
           - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.createdBy
           - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.createdTime
           - jsonPath: $.ModeOfExecution.sellers.*.auditDetails.lastModifiedBy
@@ -356,6 +376,16 @@ serviceMaps:
           INSERT INTO eg_wms_moe_document_audit SELECT * FROM eg_wms_moe_document WHERE moeid = ?;
         basePath: ModeOfExecution
         jsonMaps:
+          - jsonPath: $.ModeOfExecution.id
+
+      - query: >
+          UPDATE eg_wms_moe_document
+          SET isactive = FALSE, lastmodifiedby = ?, lastmodifiedtime = ?
+          WHERE moeid = ? AND isactive = TRUE;
+        basePath: ModeOfExecution
+        jsonMaps:
+          - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedBy
+          - jsonPath: $.ModeOfExecution.auditDetails.lastModifiedTime
           - jsonPath: $.ModeOfExecution.id
 
       - query: >
