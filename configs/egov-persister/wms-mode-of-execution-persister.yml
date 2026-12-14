@@ -178,11 +178,11 @@ serviceMaps:
       - query: >
           INSERT INTO eg_wms_moe_document (
             id, tenantid, moeid,
-            documenttype, filestoreid, filename,
+            documenttype, filestoreid, filename, documentname,
             isactive,
             createdby, createdtime, lastmodifiedby, lastmodifiedtime
           ) VALUES (
-            ?, ?, ?,
+            ?, ?, ?, ?,
             ?, ?, ?,
             ?,
             ?, ?, ?, ?
@@ -195,6 +195,7 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.documents.*.documentType
           - jsonPath: $.ModeOfExecution.documents.*.fileStoreId
           - jsonPath: $.ModeOfExecution.documents.*.fileName
+          - jsonPath: $.ModeOfExecution.documents.*.documentName
           - jsonPath: $.ModeOfExecution.documents.*.isActive
           - jsonPath: $.ModeOfExecution.documents.*.auditDetails.createdBy
           - jsonPath: $.ModeOfExecution.documents.*.auditDetails.createdTime
@@ -405,11 +406,11 @@ serviceMaps:
       - query: >
           INSERT INTO eg_wms_moe_document (
             id, tenantid, moeid,
-            documenttype, filestoreid, filename,
+            documenttype, filestoreid, filename, documentname,
             isactive,
             createdby, createdtime, lastmodifiedby, lastmodifiedtime
           ) VALUES (
-            ?, ?, ?,
+            ?, ?, ?, ?,
             ?, ?, ?,
             ?,
             ?, ?, ?, ?
@@ -418,6 +419,7 @@ serviceMaps:
             documenttype = EXCLUDED.documenttype,
             filestoreid  = EXCLUDED.filestoreid,
             filename     = EXCLUDED.filename,
+            documentname = EXCLUDED.documentname,
             isactive     = EXCLUDED.isactive,
             lastmodifiedby   = EXCLUDED.lastmodifiedby,
             lastmodifiedtime = EXCLUDED.lastmodifiedtime;
@@ -429,6 +431,7 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.documents.*.documentType
           - jsonPath: $.ModeOfExecution.documents.*.fileStoreId
           - jsonPath: $.ModeOfExecution.documents.*.fileName
+          - jsonPath: $.ModeOfExecution.documents.*.documentName
           - jsonPath: $.ModeOfExecution.documents.*.isActive
           - jsonPath: $.ModeOfExecution.documents.*.auditDetails.createdBy
           - jsonPath: $.ModeOfExecution.documents.*.auditDetails.createdTime
