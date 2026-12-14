@@ -28,12 +28,13 @@ serviceMaps:
             actionplanid, actionplannumber, projectid, componentid, componentnumber,
             financialyear, scheme,
             modeofexecution, justification, executionofficer, remarks, declarationaccepted,
-            procurementtype, estimatedvalue,
+            procurementtype, estimatedvalue, overagejustification,
             gemcategory, productcategory, subcategory, itemdescription,
             quantity, unit, unitprice, gstpercent, totalvalue,
             gemarptsref, gemordernumber, orderdate, consigneedetails, deliverydate, amountpaid,
             bidtype, gembidnumber, scopeofwork,
             bidpublishdate, bidenddate, bidopeningdate, prebidmeetingdate, bidvaliditydays,
+            isfreshbid, extensionrenewal, extendedperioddays, scrapbidjustification,
             emdapplicable, emdamount,
             gemcontractnumber, awarddate, awardedvalue, contractperioddays,
             performancesecurityamount, performancesecurityvaliditydays, performancesecurityinstrument,
@@ -45,12 +46,13 @@ serviceMaps:
             ?, ?, ?, ?, ?,
             ?, ?,
             ?, ?, ?, ?, ?,
-            ?, ?,
+            ?, ?, ?,
             ?, ?, ?, ?,
             ?, ?, ?, ?, ?,
             ?, ?, ?, ?, ?, ?,
             ?, ?, ?,
             ?, ?, ?, ?, ?,
+            ?, ?, ?, ?,
             ?, ?,
             ?, ?, ?, ?,
             ?, ?, ?,
@@ -77,6 +79,7 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.declarationAccepted
           - jsonPath: $.ModeOfExecution.procurementType
           - jsonPath: $.ModeOfExecution.estimatedValue
+          - jsonPath: $.ModeOfExecution.overageJustification
           - jsonPath: $.ModeOfExecution.gemCategory
           - jsonPath: $.ModeOfExecution.productCategory
           - jsonPath: $.ModeOfExecution.subCategory
@@ -100,6 +103,10 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.bidOpeningDate
           - jsonPath: $.ModeOfExecution.preBidMeetingDate
           - jsonPath: $.ModeOfExecution.bidValidityDays
+          - jsonPath: $.ModeOfExecution.isFreshBid
+          - jsonPath: $.ModeOfExecution.extensionRenewal
+          - jsonPath: $.ModeOfExecution.extendedPeriodDays
+          - jsonPath: $.ModeOfExecution.scrapBidJustification
           - jsonPath: $.ModeOfExecution.emdApplicable
           - jsonPath: $.ModeOfExecution.emdAmount
           - jsonPath: $.ModeOfExecution.gemContractNumber
@@ -219,14 +226,16 @@ serviceMaps:
             scheme = ?,
             modeofexecution = ?, justification = ?, executionofficer = ?, remarks = ?,
             declarationaccepted = ?,
-            procurementtype = ?, estimatedvalue = ?,
+            procurementtype = ?, estimatedvalue = ?, overagejustification = ?,
             gemcategory = ?, productcategory = ?, subcategory = ?, itemdescription = ?,
             quantity = ?, unit = ?, unitprice = ?, gstpercent = ?, totalvalue = ?,
             gemarptsref = ?, gemordernumber = ?, orderdate = ?, consigneedetails = ?,
             deliverydate = ?, amountpaid = ?,
             bidtype = ?, gembidnumber = ?, scopeofwork = ?,
             bidpublishdate = ?, bidenddate = ?, bidopeningdate = ?, prebidmeetingdate = ?,
-            bidvaliditydays = ?, emdapplicable = ?, emdamount = ?,
+            bidvaliditydays = ?,
+            isfreshbid = ?, extensionrenewal = ?, extendedperioddays = ?, scrapbidjustification = ?,
+            emdapplicable = ?, emdamount = ?,
             gemcontractnumber = ?, awarddate = ?, awardedvalue = ?, contractperioddays = ?,
             performancesecurityamount = ?, performancesecurityvaliditydays = ?,
             performancesecurityinstrument = ?,
@@ -244,6 +253,7 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.declarationAccepted
           - jsonPath: $.ModeOfExecution.procurementType
           - jsonPath: $.ModeOfExecution.estimatedValue
+          - jsonPath: $.ModeOfExecution.overageJustification
           - jsonPath: $.ModeOfExecution.gemCategory
           - jsonPath: $.ModeOfExecution.productCategory
           - jsonPath: $.ModeOfExecution.subCategory
@@ -267,6 +277,10 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.bidOpeningDate
           - jsonPath: $.ModeOfExecution.preBidMeetingDate
           - jsonPath: $.ModeOfExecution.bidValidityDays
+          - jsonPath: $.ModeOfExecution.isFreshBid
+          - jsonPath: $.ModeOfExecution.extensionRenewal
+          - jsonPath: $.ModeOfExecution.extendedPeriodDays
+          - jsonPath: $.ModeOfExecution.scrapBidJustification
           - jsonPath: $.ModeOfExecution.emdApplicable
           - jsonPath: $.ModeOfExecution.emdAmount
           - jsonPath: $.ModeOfExecution.gemContractNumber
