@@ -6,7 +6,7 @@ serviceMaps:
       fromTopic: save-wms-action-plan
       isTransaction: true
       queryMaps:
-        - query: INSERT INTO eg_wms_action_plan (id, tenantid, applicationnumber, actionplannumber, version, islatestversion, financialyear, schemecode, subschemecode, offlineapprovaldate, approvingauthority, adminsanction, technicalsanction, approvedamount, fundsource, totalcomponents, declarationaccepted, status, submitteddate, approveddate, approvedby, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_action_plan (id, tenantid, applicationnumber, actionplannumber, version, islatestversion, financialyear, schemecode, subschemecode, offlineapprovaldate, approvingauthority, adminsanction, technicalsanction, approvedamount, fundsource, totalcomponents, declarationaccepted, status, submitteddate, approveddate, approvedby, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.id
@@ -39,7 +39,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_project_detail (id, tenantid, actionplanid, projectid, projectname, purposecode, purposeother, startdate, enddate, typeofwork, workcategory, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_project_detail (id, tenantid, actionplanid, projectid, projectname, purposecode, purposeother, startdate, enddate, typeofwork, workcategory, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.projectDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.id
@@ -62,7 +62,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.projectDetails.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_location (id, tenantid, actionplanid, statecode, districtcode, mlaconstituency, mpconstituency, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_location (id, tenantid, actionplanid, statecode, districtcode, mlaconstituency, mpconstituency, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.locations.*
           jsonMaps:
             - jsonPath: $.ActionPlan.locations.*.id
@@ -81,7 +81,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.locations.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.locations.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_recommendation (id, tenantid, actionplanid, recommendedby, recommendedbyname, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_recommendation (id, tenantid, actionplanid, recommendedby, recommendedbyname, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.recommendations.*
           jsonMaps:
             - jsonPath: $.ActionPlan.recommendations.*.id
@@ -98,7 +98,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.recommendations.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.recommendations.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_recommendation_document (id, tenantid, recommendationid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_recommendation_document (id, tenantid, recommendationid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.recommendations.*.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.recommendations.*.documents.*.id
@@ -113,7 +113,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.recommendations.*.documents.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.recommendations.*.documents.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_fund_detail (id, tenantid, actionplanid, componentid, fundtype, sourcecode, fundname, amount, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_fund_detail (id, tenantid, actionplanid, componentid, fundtype, sourcecode, fundname, amount, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.fundDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.fundDetails.*.id
@@ -133,7 +133,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.fundDetails.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.fundDetails.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_beneficiary (id, tenantid, actionplanid, componentid, name, remark, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_beneficiary (id, tenantid, actionplanid, componentid, name, remark, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.beneficiaries.*
           jsonMaps:
             - jsonPath: $.ActionPlan.beneficiaries.*.id
@@ -151,7 +151,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.beneficiaries.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.beneficiaries.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_document (id, tenantid, actionplanid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_document (id, tenantid, actionplanid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.documents.*.id
@@ -166,7 +166,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.documents.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.documents.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_component (id, tenantid, actionplanid, projectdetailid, componentnumber, componentname, category, subcategory, fundsource, approvedamount, status, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_component (id, tenantid, actionplanid, projectdetailid, componentnumber, componentname, category, subcategory, fundsource, approvedamount, status, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.projectDetails.*.components.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.id
@@ -189,7 +189,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_fund_detail (id, tenantid, actionplanid, componentid, fundtype, sourcecode, fundname, amount, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_fund_detail (id, tenantid, actionplanid, componentid, fundtype, sourcecode, fundname, amount, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.projectDetails.*.components.*.fundDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.fundDetails.*.id
@@ -209,7 +209,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.fundDetails.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.fundDetails.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_beneficiary (id, tenantid, actionplanid, componentid, name, remark, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_beneficiary (id, tenantid, actionplanid, componentid, name, remark, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.projectDetails.*.components.*.beneficiaries.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.beneficiaries.*.id
@@ -227,7 +227,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.beneficiaries.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.beneficiaries.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_component_document (id, tenantid, componentid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_wms_ap_component_document (id, tenantid, componentid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: ActionPlan.projectDetails.*.components.*.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.documents.*.id
@@ -247,12 +247,12 @@ serviceMaps:
       fromTopic: update-wms-action-plan
       isTransaction: true
       queryMaps:
-        - query: INSERT INTO eg_wms_action_plan_audit SELECT * FROM eg_wms_action_plan WHERE id = ?;
+        - query: INSERT INTO ug_wms_action_plan_audit SELECT * FROM ug_wms_action_plan WHERE id = ?;
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.id
 
-        - query: INSERT INTO eg_wms_action_plan_audit SELECT * FROM eg_wms_action_plan WHERE tenantid = ? AND actionplannumber = ? AND id <> ? AND islatestversion = true AND ? = 'APPROVED';
+        - query: INSERT INTO ug_wms_action_plan_audit SELECT * FROM ug_wms_action_plan WHERE tenantid = ? AND actionplannumber = ? AND id <> ? AND islatestversion = true AND ? = 'APPROVED';
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.tenantId
@@ -260,7 +260,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.id
             - jsonPath: $.ActionPlan.status
 
-        - query: UPDATE eg_wms_action_plan SET islatestversion = false, status = 'SUPERSEDED', lastmodifiedby = ?, lastmodifiedtime = ? WHERE tenantid = ? AND actionplannumber = ? AND id <> ? AND islatestversion = true AND ? = 'APPROVED';
+        - query: UPDATE ug_wms_action_plan SET islatestversion = false, status = 'SUPERSEDED', lastmodifiedby = ?, lastmodifiedtime = ? WHERE tenantid = ? AND actionplannumber = ? AND id <> ? AND islatestversion = true AND ? = 'APPROVED';
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.auditDetails.lastModifiedBy
@@ -270,7 +270,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.id
             - jsonPath: $.ActionPlan.status
 
-        - query: UPDATE eg_wms_action_plan SET actionplannumber = ?, islatestversion = ?, financialyear = ?, schemecode = ?, subschemecode = ?, offlineapprovaldate = ?, approvingauthority = ?, adminsanction = ?, technicalsanction = ?, approvedamount = ?, fundsource = ?, totalcomponents = ?, declarationaccepted = ?, status = ?, submitteddate = ?, approveddate = ?, approvedby = ?, isactive = ?, additionaldetails = ?, lastmodifiedby = ?, lastmodifiedtime = ? WHERE id = ?;
+        - query: UPDATE ug_wms_action_plan SET actionplannumber = ?, islatestversion = ?, financialyear = ?, schemecode = ?, subschemecode = ?, offlineapprovaldate = ?, approvingauthority = ?, adminsanction = ?, technicalsanction = ?, approvedamount = ?, fundsource = ?, totalcomponents = ?, declarationaccepted = ?, status = ?, submitteddate = ?, approveddate = ?, approvedby = ?, isactive = ?, additionaldetails = ?, lastmodifiedby = ?, lastmodifiedtime = ? WHERE id = ?;
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.actionPlanNumber
@@ -298,12 +298,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.auditDetails.lastModifiedTime
             - jsonPath: $.ActionPlan.id
 
-        - query: INSERT INTO eg_wms_ap_project_detail_audit SELECT * FROM eg_wms_ap_project_detail WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_project_detail_audit SELECT * FROM ug_wms_ap_project_detail WHERE id = ?;
           basePath: ActionPlan.projectDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.id
 
-        - query: INSERT INTO eg_wms_ap_project_detail (id, tenantid, actionplanid, projectid, projectname, purposecode, purposeother, startdate, enddate, typeofwork, workcategory, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET projectid = EXCLUDED.projectid, projectname = EXCLUDED.projectname, purposecode = EXCLUDED.purposecode, purposeother = EXCLUDED.purposeother, startdate = EXCLUDED.startdate, enddate = EXCLUDED.enddate, typeofwork = EXCLUDED.typeofwork, workcategory = EXCLUDED.workcategory, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_project_detail (id, tenantid, actionplanid, projectid, projectname, purposecode, purposeother, startdate, enddate, typeofwork, workcategory, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET projectid = EXCLUDED.projectid, projectname = EXCLUDED.projectname, purposecode = EXCLUDED.purposecode, purposeother = EXCLUDED.purposeother, startdate = EXCLUDED.startdate, enddate = EXCLUDED.enddate, typeofwork = EXCLUDED.typeofwork, workcategory = EXCLUDED.workcategory, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.projectDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.id
@@ -326,12 +326,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.projectDetails.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_location_audit SELECT * FROM eg_wms_ap_location WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_location_audit SELECT * FROM ug_wms_ap_location WHERE id = ?;
           basePath: ActionPlan.locations.*
           jsonMaps:
             - jsonPath: $.ActionPlan.locations.*.id
 
-        - query: INSERT INTO eg_wms_ap_location (id, tenantid, actionplanid, statecode, districtcode, mlaconstituency, mpconstituency, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET statecode = EXCLUDED.statecode, districtcode = EXCLUDED.districtcode, mlaconstituency = EXCLUDED.mlaconstituency, mpconstituency = EXCLUDED.mpconstituency, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_location (id, tenantid, actionplanid, statecode, districtcode, mlaconstituency, mpconstituency, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET statecode = EXCLUDED.statecode, districtcode = EXCLUDED.districtcode, mlaconstituency = EXCLUDED.mlaconstituency, mpconstituency = EXCLUDED.mpconstituency, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.locations.*
           jsonMaps:
             - jsonPath: $.ActionPlan.locations.*.id
@@ -350,12 +350,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.locations.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.locations.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_recommendation_audit SELECT * FROM eg_wms_ap_recommendation WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_recommendation_audit SELECT * FROM ug_wms_ap_recommendation WHERE id = ?;
           basePath: ActionPlan.recommendations.*
           jsonMaps:
             - jsonPath: $.ActionPlan.recommendations.*.id
 
-        - query: INSERT INTO eg_wms_ap_recommendation (id, tenantid, actionplanid, recommendedby, recommendedbyname, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET recommendedby = EXCLUDED.recommendedby, recommendedbyname = EXCLUDED.recommendedbyname, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_recommendation (id, tenantid, actionplanid, recommendedby, recommendedbyname, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET recommendedby = EXCLUDED.recommendedby, recommendedbyname = EXCLUDED.recommendedbyname, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.recommendations.*
           jsonMaps:
             - jsonPath: $.ActionPlan.recommendations.*.id
@@ -372,12 +372,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.recommendations.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.recommendations.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_recommendation_document_audit SELECT * FROM eg_wms_ap_recommendation_document WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_recommendation_document_audit SELECT * FROM ug_wms_ap_recommendation_document WHERE id = ?;
           basePath: ActionPlan.recommendations.*.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.recommendations.*.documents.*.id
 
-        - query: INSERT INTO eg_wms_ap_recommendation_document (id, tenantid, recommendationid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = EXCLUDED.documenttype, filestoreid = EXCLUDED.filestoreid, documentuid = EXCLUDED.documentuid, isactive = EXCLUDED.isactive, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_recommendation_document (id, tenantid, recommendationid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = EXCLUDED.documenttype, filestoreid = EXCLUDED.filestoreid, documentuid = EXCLUDED.documentuid, isactive = EXCLUDED.isactive, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.recommendations.*.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.recommendations.*.documents.*.id
@@ -392,12 +392,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.recommendations.*.documents.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.recommendations.*.documents.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_fund_detail_audit SELECT * FROM eg_wms_ap_fund_detail WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_fund_detail_audit SELECT * FROM ug_wms_ap_fund_detail WHERE id = ?;
           basePath: ActionPlan.fundDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.fundDetails.*.id
 
-        - query: INSERT INTO eg_wms_ap_fund_detail (id, tenantid, actionplanid, componentid, fundtype, sourcecode, fundname, amount, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET fundtype = EXCLUDED.fundtype, sourcecode = EXCLUDED.sourcecode, fundname = EXCLUDED.fundname, amount = EXCLUDED.amount, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_fund_detail (id, tenantid, actionplanid, componentid, fundtype, sourcecode, fundname, amount, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET fundtype = EXCLUDED.fundtype, sourcecode = EXCLUDED.sourcecode, fundname = EXCLUDED.fundname, amount = EXCLUDED.amount, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.fundDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.fundDetails.*.id
@@ -417,12 +417,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.fundDetails.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.fundDetails.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_beneficiary_audit SELECT * FROM eg_wms_ap_beneficiary WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_beneficiary_audit SELECT * FROM ug_wms_ap_beneficiary WHERE id = ?;
           basePath: ActionPlan.beneficiaries.*
           jsonMaps:
             - jsonPath: $.ActionPlan.beneficiaries.*.id
 
-        - query: INSERT INTO eg_wms_ap_beneficiary (id, tenantid, actionplanid, componentid, name, remark, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, remark = EXCLUDED.remark, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_beneficiary (id, tenantid, actionplanid, componentid, name, remark, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, remark = EXCLUDED.remark, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.beneficiaries.*
           jsonMaps:
             - jsonPath: $.ActionPlan.beneficiaries.*.id
@@ -440,12 +440,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.beneficiaries.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.beneficiaries.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_document_audit SELECT * FROM eg_wms_ap_document WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_document_audit SELECT * FROM ug_wms_ap_document WHERE id = ?;
           basePath: ActionPlan.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.documents.*.id
 
-        - query: INSERT INTO eg_wms_ap_document (id, tenantid, actionplanid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = EXCLUDED.documenttype, filestoreid = EXCLUDED.filestoreid, documentuid = EXCLUDED.documentuid, isactive = EXCLUDED.isactive, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_document (id, tenantid, actionplanid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = EXCLUDED.documenttype, filestoreid = EXCLUDED.filestoreid, documentuid = EXCLUDED.documentuid, isactive = EXCLUDED.isactive, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.documents.*.id
@@ -460,12 +460,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.documents.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.documents.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_component_audit SELECT * FROM eg_wms_ap_component WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_component_audit SELECT * FROM ug_wms_ap_component WHERE id = ?;
           basePath: ActionPlan.projectDetails.*.components.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.id
 
-        - query: INSERT INTO eg_wms_ap_component (id, tenantid, actionplanid, projectdetailid, componentnumber, componentname, category, subcategory, fundsource, approvedamount, status, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET projectdetailid = EXCLUDED.projectdetailid, componentnumber = EXCLUDED.componentnumber, componentname = EXCLUDED.componentname, category = EXCLUDED.category, subcategory = EXCLUDED.subcategory, fundsource = EXCLUDED.fundsource, approvedamount = EXCLUDED.approvedamount, status = EXCLUDED.status, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_component (id, tenantid, actionplanid, projectdetailid, componentnumber, componentname, category, subcategory, fundsource, approvedamount, status, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET projectdetailid = EXCLUDED.projectdetailid, componentnumber = EXCLUDED.componentnumber, componentname = EXCLUDED.componentname, category = EXCLUDED.category, subcategory = EXCLUDED.subcategory, fundsource = EXCLUDED.fundsource, approvedamount = EXCLUDED.approvedamount, status = EXCLUDED.status, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.projectDetails.*.components.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.id
@@ -488,12 +488,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_fund_detail_audit SELECT * FROM eg_wms_ap_fund_detail WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_fund_detail_audit SELECT * FROM ug_wms_ap_fund_detail WHERE id = ?;
           basePath: ActionPlan.projectDetails.*.components.*.fundDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.fundDetails.*.id
 
-        - query: INSERT INTO eg_wms_ap_fund_detail (id, tenantid, actionplanid, componentid, fundtype, sourcecode, fundname, amount, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET fundtype = EXCLUDED.fundtype, sourcecode = EXCLUDED.sourcecode, fundname = EXCLUDED.fundname, amount = EXCLUDED.amount, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_fund_detail (id, tenantid, actionplanid, componentid, fundtype, sourcecode, fundname, amount, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET fundtype = EXCLUDED.fundtype, sourcecode = EXCLUDED.sourcecode, fundname = EXCLUDED.fundname, amount = EXCLUDED.amount, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.projectDetails.*.components.*.fundDetails.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.fundDetails.*.id
@@ -513,12 +513,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.fundDetails.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.fundDetails.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_beneficiary_audit SELECT * FROM eg_wms_ap_beneficiary WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_beneficiary_audit SELECT * FROM ug_wms_ap_beneficiary WHERE id = ?;
           basePath: ActionPlan.projectDetails.*.components.*.beneficiaries.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.beneficiaries.*.id
 
-        - query: INSERT INTO eg_wms_ap_beneficiary (id, tenantid, actionplanid, componentid, name, remark, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, remark = EXCLUDED.remark, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_beneficiary (id, tenantid, actionplanid, componentid, name, remark, isactive, additionaldetails, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, remark = EXCLUDED.remark, isactive = EXCLUDED.isactive, additionaldetails = EXCLUDED.additionaldetails, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.projectDetails.*.components.*.beneficiaries.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.beneficiaries.*.id
@@ -536,12 +536,12 @@ serviceMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.beneficiaries.*.auditDetails.lastModifiedBy
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.beneficiaries.*.auditDetails.lastModifiedTime
 
-        - query: INSERT INTO eg_wms_ap_component_document_audit SELECT * FROM eg_wms_ap_component_document WHERE id = ?;
+        - query: INSERT INTO ug_wms_ap_component_document_audit SELECT * FROM ug_wms_ap_component_document WHERE id = ?;
           basePath: ActionPlan.projectDetails.*.components.*.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.documents.*.id
 
-        - query: INSERT INTO eg_wms_ap_component_document (id, tenantid, componentid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = EXCLUDED.documenttype, filestoreid = EXCLUDED.filestoreid, documentuid = EXCLUDED.documentuid, isactive = EXCLUDED.isactive, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
+        - query: INSERT INTO ug_wms_ap_component_document (id, tenantid, componentid, documenttype, filestoreid, documentuid, isactive, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = EXCLUDED.documenttype, filestoreid = EXCLUDED.filestoreid, documentuid = EXCLUDED.documentuid, isactive = EXCLUDED.isactive, lastmodifiedby = EXCLUDED.lastmodifiedby, lastmodifiedtime = EXCLUDED.lastmodifiedtime;
           basePath: ActionPlan.projectDetails.*.components.*.documents.*
           jsonMaps:
             - jsonPath: $.ActionPlan.projectDetails.*.components.*.documents.*.id
@@ -561,12 +561,12 @@ serviceMaps:
       fromTopic: update-wms-action-plan-workflow
       isTransaction: true
       queryMaps:
-        - query: INSERT INTO eg_wms_action_plan_audit SELECT * FROM eg_wms_action_plan WHERE id = ?;
+        - query: INSERT INTO ug_wms_action_plan_audit SELECT * FROM ug_wms_action_plan WHERE id = ?;
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.id
 
-        - query: INSERT INTO eg_wms_action_plan_audit SELECT * FROM eg_wms_action_plan WHERE tenantid = ? AND actionplannumber = ? AND id <> ? AND islatestversion = true AND ? = 'APPROVED';
+        - query: INSERT INTO ug_wms_action_plan_audit SELECT * FROM ug_wms_action_plan WHERE tenantid = ? AND actionplannumber = ? AND id <> ? AND islatestversion = true AND ? = 'APPROVED';
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.tenantId
@@ -574,7 +574,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.id
             - jsonPath: $.ActionPlan.status
 
-        - query: UPDATE eg_wms_action_plan SET islatestversion = false, status = 'SUPERSEDED', lastmodifiedby = ?, lastmodifiedtime = ? WHERE tenantid = ? AND actionplannumber = ? AND id <> ? AND islatestversion = true AND ? = 'APPROVED';
+        - query: UPDATE ug_wms_action_plan SET islatestversion = false, status = 'SUPERSEDED', lastmodifiedby = ?, lastmodifiedtime = ? WHERE tenantid = ? AND actionplannumber = ? AND id <> ? AND islatestversion = true AND ? = 'APPROVED';
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.auditDetails.lastModifiedBy
@@ -584,7 +584,7 @@ serviceMaps:
             - jsonPath: $.ActionPlan.id
             - jsonPath: $.ActionPlan.status
 
-        - query: UPDATE eg_wms_action_plan SET actionplannumber = ?, islatestversion = ?, status = ?, submitteddate = ?, approveddate = ?, approvedby = ?, lastmodifiedby = ?, lastmodifiedtime = ? WHERE id = ?;
+        - query: UPDATE ug_wms_action_plan SET actionplannumber = ?, islatestversion = ?, status = ?, submitteddate = ?, approveddate = ?, approvedby = ?, lastmodifiedby = ?, lastmodifiedtime = ? WHERE id = ?;
           basePath: ActionPlan
           jsonMaps:
             - jsonPath: $.ActionPlan.actionPlanNumber

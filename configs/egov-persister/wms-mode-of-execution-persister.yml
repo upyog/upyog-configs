@@ -23,7 +23,7 @@ serviceMaps:
 
       # 1. Header
       - query: >
-          INSERT INTO eg_wms_mode_of_execution (
+          INSERT INTO ug_wms_mode_of_execution (
             id, tenantid, applicationnumber,
             actionplanid, actionplannumber, projectid, componentid, componentnumber,
             financialyear, scheme,
@@ -130,7 +130,7 @@ serviceMaps:
 
       # 2. Sellers (compared / bidder / selected)
       - query: >
-          INSERT INTO eg_wms_moe_seller (
+          INSERT INTO ug_wms_moe_seller (
             id, tenantid, moeid, sellerrole, isselected,
             sellername, make, unit, unitprice,
             gemsellerid, technicalstatus, disqualificationreason, quotedprice,
@@ -176,7 +176,7 @@ serviceMaps:
 
       # 3. Documents
       - query: >
-          INSERT INTO eg_wms_moe_document (
+          INSERT INTO ug_wms_moe_document (
             id, tenantid, moeid,
             documenttype, filestoreid, filename, documentname,
             isactive,
@@ -215,15 +215,15 @@ serviceMaps:
 
       # --- Audit snapshot (pre-change) ---
       - query: >
-          INSERT INTO eg_wms_mode_of_execution_audit
-          SELECT * FROM eg_wms_mode_of_execution WHERE id = ?;
+          INSERT INTO ug_wms_mode_of_execution_audit
+          SELECT * FROM ug_wms_mode_of_execution WHERE id = ?;
         basePath: ModeOfExecution
         jsonMaps:
           - jsonPath: $.ModeOfExecution.id
 
       # --- Header upsert ---
       - query: >
-          UPDATE eg_wms_mode_of_execution SET
+          UPDATE ug_wms_mode_of_execution SET
             scheme = ?,
             modeofexecution = ?, justification = ?, executionofficer = ?, remarks = ?,
             declarationaccepted = ?,
@@ -304,7 +304,7 @@ serviceMaps:
 
       # --- Sellers: snapshot existing rows, soft-delete the ones not in the payload, then UPSERT ---
       - query: >
-          INSERT INTO eg_wms_moe_seller_audit SELECT * FROM eg_wms_moe_seller WHERE moeid = ?;
+          INSERT INTO ug_wms_moe_seller_audit SELECT * FROM ug_wms_moe_seller WHERE moeid = ?;
         basePath: ModeOfExecution
         jsonMaps:
           - jsonPath: $.ModeOfExecution.id
@@ -312,7 +312,7 @@ serviceMaps:
       # Mark the previous child set inactive first. Rows present in the incoming
       # payload are reactivated/updated by the UPSERT below; omitted rows stay inactive.
       - query: >
-          UPDATE eg_wms_moe_seller
+          UPDATE ug_wms_moe_seller
           SET isactive = FALSE, lastmodifiedby = ?, lastmodifiedtime = ?
           WHERE moeid = ? AND isactive = TRUE;
         basePath: ModeOfExecution
@@ -322,7 +322,7 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.id
 
       - query: >
-          INSERT INTO eg_wms_moe_seller (
+          INSERT INTO ug_wms_moe_seller (
             id, tenantid, moeid, sellerrole, isselected,
             sellername, make, unit, unitprice,
             gemsellerid, technicalstatus, disqualificationreason, quotedprice,
@@ -388,13 +388,13 @@ serviceMaps:
 
       # --- Documents: same snapshot + UPSERT pattern ---
       - query: >
-          INSERT INTO eg_wms_moe_document_audit SELECT * FROM eg_wms_moe_document WHERE moeid = ?;
+          INSERT INTO ug_wms_moe_document_audit SELECT * FROM ug_wms_moe_document WHERE moeid = ?;
         basePath: ModeOfExecution
         jsonMaps:
           - jsonPath: $.ModeOfExecution.id
 
       - query: >
-          UPDATE eg_wms_moe_document
+          UPDATE ug_wms_moe_document
           SET isactive = FALSE, lastmodifiedby = ?, lastmodifiedtime = ?
           WHERE moeid = ? AND isactive = TRUE;
         basePath: ModeOfExecution
@@ -404,7 +404,7 @@ serviceMaps:
           - jsonPath: $.ModeOfExecution.id
 
       - query: >
-          INSERT INTO eg_wms_moe_document (
+          INSERT INTO ug_wms_moe_document (
             id, tenantid, moeid,
             documenttype, filestoreid, filename, documentname,
             isactive,
