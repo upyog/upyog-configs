@@ -158,25 +158,25 @@ ReportDefinitions:
 
         COALESCE(w.comment, '') AS remarks
 
-    FROM eg_wms_action_plan ap
+    FROM ug_wms_action_plan ap
 
-    JOIN eg_wms_ap_project_detail pd
+    JOIN ug_wms_ap_project_detail pd
         ON pd.actionplanid = ap.id
        AND pd.tenantid = ap.tenantid
        AND pd.isactive = true
 
-    JOIN eg_wf_processinstance_v2 w
+    JOIN ug_wf_processinstance_v2 w
         ON w.businessid = ap.applicationnumber
        AND w.tenantid = ap.tenantid
        AND w.businessservice = 'WMS_ACTION_PLAN'
 
-    LEFT JOIN eg_wf_state_v2 ps
+    LEFT JOIN ug_wf_state_v2 ps
         ON ps.uuid = w.previousstatus
 
-    LEFT JOIN eg_wf_state_v2 ns
+    LEFT JOIN ug_wf_state_v2 ns
         ON ns.uuid = w.status
 
-    LEFT JOIN eg_user u
+    LEFT JOIN ug_user u
         ON u.uuid::text = COALESCE(
             NULLIF(w.createdby, ''),
             NULLIF(w.assigner, '')
@@ -184,8 +184,8 @@ ReportDefinitions:
 
     LEFT JOIN LATERAL (
         SELECT a.designation
-        FROM eg_hrms_employee e
-        JOIN eg_hrms_assignment a
+        FROM ug_hrms_employee e
+        JOIN ug_hrms_assignment a
             ON a.employeeid = e.uuid
         WHERE e.uuid = u.uuid::text
           AND e.tenantid = ap.tenantid
@@ -273,7 +273,7 @@ ReportDefinitions:
     type: string
     source: WMS
     isMandatory: false
-    searchClause: AND EXISTS (SELECT 1 FROM eg_wms_ap_project_detail fp WHERE fp.actionplanid
+    searchClause: AND EXISTS (SELECT 1 FROM ug_wms_ap_project_detail fp WHERE fp.actionplanid
       = ap.id AND fp.tenantid = ap.tenantid AND fp.isactive = true AND POSITION(LOWER($projectName)
       IN LOWER(fp.projectname)) > 0)
   - name: schemeCode
@@ -303,20 +303,20 @@ ReportDefinitions:
            ROUND(SUM(COALESCE(cf.osr_amount,0)),2) AS osr_amount,
            COALESCE(ROUND(100.0 * SUM(ap.approvedamount)
                         / NULLIF(SUM(SUM(ap.approvedamount)) OVER (),0),2),0) AS share_of_total
-    FROM eg_wms_action_plan ap
-    JOIN eg_wms_ap_project_detail pd ON pd.actionplanid = ap.id
+    FROM ug_wms_action_plan ap
+    JOIN ug_wms_ap_project_detail pd ON pd.actionplanid = ap.id
       AND pd.tenantid = ap.tenantid AND pd.isactive = true
     LEFT JOIN LATERAL (
         SELECT COUNT(*) AS component_count
-        FROM eg_wms_ap_component c
+        FROM ug_wms_ap_component c
         WHERE c.projectdetailid = pd.id AND c.actionplanid = ap.id AND c.tenantid = ap.tenantid
           AND c.isactive = true AND COALESCE(c.status, 'ACTIVE') <> 'INACTIVE'
     ) cc ON true
     LEFT JOIN LATERAL (
         SELECT SUM(CASE WHEN f.fundtype = 'GOVT_GRANT' THEN f.amount ELSE 0 END) AS government_grant_amount,
                SUM(CASE WHEN f.fundtype = 'OSR' THEN f.amount ELSE 0 END) AS osr_amount
-        FROM eg_wms_ap_fund_detail f
-        JOIN eg_wms_ap_component c ON c.id = f.componentid
+        FROM ug_wms_ap_fund_detail f
+        JOIN ug_wms_ap_component c ON c.id = f.componentid
           AND c.projectdetailid = pd.id AND c.actionplanid = ap.id AND c.tenantid = ap.tenantid
           AND c.isactive = true AND COALESCE(c.status, 'ACTIVE') <> 'INACTIVE'
         WHERE f.actionplanid = ap.id AND f.tenantid = ap.tenantid AND f.isactive = true
@@ -431,14 +431,14 @@ ReportDefinitions:
            CASE WHEN GROUPING(c.id)=1 THEN ''
                 WHEN MAX(b.names) IS NULL THEN 'No' ELSE 'Yes: ' || MAX(b.names) END AS beneficiary_applicable,
            ROUND(SUM(c.approvedamount),2) AS approved_component_amount
-    FROM eg_wms_action_plan ap
-    JOIN eg_wms_ap_project_detail pd ON pd.actionplanid = ap.id
+    FROM ug_wms_action_plan ap
+    JOIN ug_wms_ap_project_detail pd ON pd.actionplanid = ap.id
         AND pd.tenantid = ap.tenantid AND pd.isactive = true
-    JOIN eg_wms_ap_component c ON c.projectdetailid = pd.id AND c.actionplanid = ap.id
+    JOIN ug_wms_ap_component c ON c.projectdetailid = pd.id AND c.actionplanid = ap.id
         AND c.tenantid = ap.tenantid AND c.isactive = true
     LEFT JOIN LATERAL (
         SELECT STRING_AGG(DISTINCT NULLIF(TRIM(bf.name),''), ', ' ORDER BY NULLIF(TRIM(bf.name),'')) AS names
-        FROM eg_wms_ap_beneficiary bf
+        FROM ug_wms_ap_beneficiary bf
         WHERE bf.actionplanid = ap.id AND bf.componentid = c.id
           AND bf.tenantid = ap.tenantid AND bf.isactive = true
     ) b ON true
