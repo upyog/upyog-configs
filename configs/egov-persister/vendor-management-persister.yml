@@ -1,0 +1,31 @@
+serviceMaps:
+  serviceName: vendor-management
+  mappings:
+    - version: 1.0
+      description: Append committed vendor save audit event
+      fromTopic: save-vendor-additional-details
+      isTransaction: true
+      queryMaps:
+        - query: INSERT INTO eg_vendor_audit (vendor_id, revision, tenant_id, actor, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
+          basePath: $
+          jsonMaps:
+            - jsonPath: $.vendor_id
+            - jsonPath: $.revision
+            - jsonPath: $.tenant_id
+            - jsonPath: $.actor
+            - jsonPath: $.action
+            - jsonPath: $.occurred_at
+    - version: 1.0
+      description: Append committed vendor update audit event
+      fromTopic: update-vendor-additional-details
+      isTransaction: true
+      queryMaps:
+        - query: INSERT INTO eg_vendor_audit (vendor_id, revision, tenant_id, actor, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
+          basePath: $
+          jsonMaps:
+            - jsonPath: $.vendor_id
+            - jsonPath: $.revision
+            - jsonPath: $.tenant_id
+            - jsonPath: $.actor
+            - jsonPath: $.action
+            - jsonPath: $.occurred_at
