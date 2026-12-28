@@ -6,7 +6,7 @@ serviceMaps:
       fromTopic: save-vendor-additional-details
       isTransaction: true
       queryMaps:
-        - query: INSERT INTO eg_vendor_additional_details (vendor_additional_details_id, vendor_id, tenant_id, code, name, vendor_email, contact_person, vendor_mobile_number, ifsc_code, bank, bank_account_number, narration, pan_no, gst_tin_no, gst_registered_state, vendor_type, registration_no, entity_type, correspondence_address_line1, correspondence_address_line2, correspondence_city, correspondence_state, correspondence_pin, permanent_address_line1, permanent_address_line2, permanent_city, permanent_state, permanent_pin, fax_number, company_website_url, previous_name, blacklist_reason, blacklist_order_reference, application_number, integration_mode, approval_status, status, active, epf_no, esi_no, revision, configuration_version, review_id, submitted_by, pending_snapshot, published, audit_created_by, audit_last_modified_by, audit_created_time, audit_last_modified_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_additional_details_id) DO NOTHING
+        - query: INSERT INTO ug_vendor_additional_details (vendor_additional_details_id, vendor_id, tenant_id, code, name, vendor_email, contact_person, vendor_mobile_number, ifsc_code, bank, bank_account_number, narration, pan_no, gst_tin_no, gst_registered_state, vendor_type, registration_no, entity_type, correspondence_address_line1, correspondence_address_line2, correspondence_city, correspondence_state, correspondence_pin, permanent_address_line1, permanent_address_line2, permanent_city, permanent_state, permanent_pin, fax_number, company_website_url, previous_name, blacklist_reason, blacklist_order_reference, application_number, integration_mode, approval_status, status, active, epf_no, esi_no, revision, configuration_version, review_id, submitted_by, pending_snapshot, published, audit_created_by, audit_last_modified_by, audit_created_time, audit_last_modified_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_additional_details_id) DO NOTHING
           basePath: VendorAdditionalDetails
           jsonMaps:
             - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
@@ -59,7 +59,7 @@ serviceMaps:
             - jsonPath: $.VendorAdditionalDetails.lastModifiedBy
             - jsonPath: $.VendorAdditionalDetails.createdTime
             - jsonPath: $.VendorAdditionalDetails.lastModifiedTime
-        - query: INSERT INTO eg_vendor_revision (vendor_id, revision, tenant_id, request_key, actor, action, remark, occurred_at, snapshot, request_body, sent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
+        - query: INSERT INTO ug_vendor_revision (vendor_id, revision, tenant_id, request_key, actor, action, remark, occurred_at, snapshot, request_body, sent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
           basePath: $
           jsonMaps:
             - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
@@ -73,7 +73,7 @@ serviceMaps:
             - jsonPath: $.snapshot
             - jsonPath: $.requestBody
             - jsonPath: $.sent
-        - query: INSERT INTO eg_vendor_audit (vendor_id, revision, tenant_id, actor, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
+        - query: INSERT INTO ug_vendor_audit (vendor_id, revision, tenant_id, actor, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
           basePath: $
           jsonMaps:
             - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
@@ -87,7 +87,7 @@ serviceMaps:
       fromTopic: update-vendor-additional-details
       isTransaction: true
       queryMaps:
-        - query: UPDATE eg_vendor_additional_details SET vendor_id = ?, tenant_id = ?, code = ?, name = ?, vendor_email = ?, contact_person = ?, vendor_mobile_number = ?, ifsc_code = ?, bank = ?, bank_account_number = ?, narration = ?, pan_no = ?, gst_tin_no = ?, gst_registered_state = ?, vendor_type = ?, registration_no = ?, entity_type = ?, correspondence_address_line1 = ?, correspondence_address_line2 = ?, correspondence_city = ?, correspondence_state = ?, correspondence_pin = ?, permanent_address_line1 = ?, permanent_address_line2 = ?, permanent_city = ?, permanent_state = ?, permanent_pin = ?, fax_number = ?, company_website_url = ?, previous_name = ?, blacklist_reason = ?, blacklist_order_reference = ?, application_number = ?, integration_mode = ?, approval_status = ?, status = ?, active = ?, epf_no = ?, esi_no = ?, revision = ?, configuration_version = ?, review_id = ?, submitted_by = ?, pending_snapshot = ?, published = ?, audit_created_by = ?, audit_last_modified_by = ?, audit_created_time = ?, audit_last_modified_time = ? WHERE vendor_additional_details_id = ? AND revision <= ?
+        - query: UPDATE ug_vendor_additional_details SET vendor_id = ?, tenant_id = ?, code = ?, name = ?, vendor_email = ?, contact_person = ?, vendor_mobile_number = ?, ifsc_code = ?, bank = ?, bank_account_number = ?, narration = ?, pan_no = ?, gst_tin_no = ?, gst_registered_state = ?, vendor_type = ?, registration_no = ?, entity_type = ?, correspondence_address_line1 = ?, correspondence_address_line2 = ?, correspondence_city = ?, correspondence_state = ?, correspondence_pin = ?, permanent_address_line1 = ?, permanent_address_line2 = ?, permanent_city = ?, permanent_state = ?, permanent_pin = ?, fax_number = ?, company_website_url = ?, previous_name = ?, blacklist_reason = ?, blacklist_order_reference = ?, application_number = ?, integration_mode = ?, approval_status = ?, status = ?, active = ?, epf_no = ?, esi_no = ?, revision = ?, configuration_version = ?, review_id = ?, submitted_by = ?, pending_snapshot = ?, published = ?, audit_created_by = ?, audit_last_modified_by = ?, audit_created_time = ?, audit_last_modified_time = ? WHERE vendor_additional_details_id = ? AND revision <= ?
           basePath: VendorAdditionalDetails
           jsonMaps:
             - jsonPath: $.VendorAdditionalDetails.vendorId
@@ -141,7 +141,7 @@ serviceMaps:
             - jsonPath: $.VendorAdditionalDetails.lastModifiedTime
             - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
             - jsonPath: $.VendorAdditionalDetails.revision
-        - query: INSERT INTO eg_vendor_revision (vendor_id, revision, tenant_id, request_key, actor, action, remark, occurred_at, snapshot, request_body, sent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
+        - query: INSERT INTO ug_vendor_revision (vendor_id, revision, tenant_id, request_key, actor, action, remark, occurred_at, snapshot, request_body, sent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
           basePath: $
           jsonMaps:
             - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
@@ -155,7 +155,7 @@ serviceMaps:
             - jsonPath: $.snapshot
             - jsonPath: $.requestBody
             - jsonPath: $.sent
-        - query: INSERT INTO eg_vendor_audit (vendor_id, revision, tenant_id, actor, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
+        - query: INSERT INTO ug_vendor_audit (vendor_id, revision, tenant_id, actor, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
           basePath: $
           jsonMaps:
             - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
