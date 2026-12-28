@@ -2,30 +2,165 @@ serviceMaps:
   serviceName: vendor-management
   mappings:
     - version: 1.0
-      description: Append committed vendor save audit event
+      description: Persist vendor create, revision snapshot, and audit event
       fromTopic: save-vendor-additional-details
       isTransaction: true
       queryMaps:
+        - query: INSERT INTO eg_vendor_additional_details (vendor_additional_details_id, vendor_id, tenant_id, code, name, vendor_email, contact_person, vendor_mobile_number, ifsc_code, bank, bank_account_number, narration, pan_no, gst_tin_no, gst_registered_state, vendor_type, registration_no, entity_type, correspondence_address_line1, correspondence_address_line2, correspondence_city, correspondence_state, correspondence_pin, permanent_address_line1, permanent_address_line2, permanent_city, permanent_state, permanent_pin, fax_number, company_website_url, previous_name, blacklist_reason, blacklist_order_reference, application_number, integration_mode, approval_status, status, active, epf_no, esi_no, revision, configuration_version, review_id, submitted_by, pending_snapshot, published, audit_created_by, audit_last_modified_by, audit_created_time, audit_last_modified_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_additional_details_id) DO NOTHING
+          basePath: VendorAdditionalDetails
+          jsonMaps:
+            - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
+            - jsonPath: $.VendorAdditionalDetails.vendorId
+            - jsonPath: $.VendorAdditionalDetails.tenantId
+            - jsonPath: $.VendorAdditionalDetails.code
+            - jsonPath: $.VendorAdditionalDetails.name
+            - jsonPath: $.VendorAdditionalDetails.vendorEmail
+            - jsonPath: $.VendorAdditionalDetails.contactPerson
+            - jsonPath: $.VendorAdditionalDetails.vendorMobileNumber
+            - jsonPath: $.VendorAdditionalDetails.ifscCode
+            - jsonPath: $.VendorAdditionalDetails.bank
+            - jsonPath: $.VendorAdditionalDetails.bankAccountNumber
+            - jsonPath: $.VendorAdditionalDetails.narration
+            - jsonPath: $.VendorAdditionalDetails.panNo
+            - jsonPath: $.VendorAdditionalDetails.gstTinNo
+            - jsonPath: $.VendorAdditionalDetails.gstRegisteredState
+            - jsonPath: $.VendorAdditionalDetails.vendorType
+            - jsonPath: $.VendorAdditionalDetails.registrationNo
+            - jsonPath: $.VendorAdditionalDetails.entityType
+            - jsonPath: $.VendorAdditionalDetails.correspondenceAddressLine1
+            - jsonPath: $.VendorAdditionalDetails.correspondenceAddressLine2
+            - jsonPath: $.VendorAdditionalDetails.correspondenceCity
+            - jsonPath: $.VendorAdditionalDetails.correspondenceState
+            - jsonPath: $.VendorAdditionalDetails.correspondencePin
+            - jsonPath: $.VendorAdditionalDetails.permanentAddressLine1
+            - jsonPath: $.VendorAdditionalDetails.permanentAddressLine2
+            - jsonPath: $.VendorAdditionalDetails.permanentCity
+            - jsonPath: $.VendorAdditionalDetails.permanentState
+            - jsonPath: $.VendorAdditionalDetails.permanentPin
+            - jsonPath: $.VendorAdditionalDetails.faxNumber
+            - jsonPath: $.VendorAdditionalDetails.companyWebsiteUrl
+            - jsonPath: $.VendorAdditionalDetails.previousName
+            - jsonPath: $.VendorAdditionalDetails.blacklistReason
+            - jsonPath: $.VendorAdditionalDetails.blacklistOrderReference
+            - jsonPath: $.VendorAdditionalDetails.applicationNumber
+            - jsonPath: $.VendorAdditionalDetails.integrationMode
+            - jsonPath: $.VendorAdditionalDetails.approvalStatus
+            - jsonPath: $.VendorAdditionalDetails.status
+            - jsonPath: $.VendorAdditionalDetails.active
+            - jsonPath: $.VendorAdditionalDetails.epfNo
+            - jsonPath: $.VendorAdditionalDetails.esiNo
+            - jsonPath: $.VendorAdditionalDetails.revision
+            - jsonPath: $.VendorAdditionalDetails.configurationVersion
+            - jsonPath: $.VendorAdditionalDetails.reviewId
+            - jsonPath: $.VendorAdditionalDetails.submittedBy
+            - jsonPath: $.pendingSnapshot
+            - jsonPath: $.VendorAdditionalDetails.published
+            - jsonPath: $.VendorAdditionalDetails.createdBy
+            - jsonPath: $.VendorAdditionalDetails.lastModifiedBy
+            - jsonPath: $.VendorAdditionalDetails.createdTime
+            - jsonPath: $.VendorAdditionalDetails.lastModifiedTime
+        - query: INSERT INTO eg_vendor_revision (vendor_id, revision, tenant_id, request_key, actor, action, remark, occurred_at, snapshot, request_body, sent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
+          basePath: $
+          jsonMaps:
+            - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
+            - jsonPath: $.VendorAdditionalDetails.revision
+            - jsonPath: $.VendorAdditionalDetails.tenantId
+            - jsonPath: $.requestId
+            - jsonPath: $.actor
+            - jsonPath: $.action
+            - jsonPath: $.comment
+            - jsonPath: $.occurredAt
+            - jsonPath: $.snapshot
+            - jsonPath: $.requestBody
+            - jsonPath: $.sent
         - query: INSERT INTO eg_vendor_audit (vendor_id, revision, tenant_id, actor, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
           basePath: $
           jsonMaps:
-            - jsonPath: $.vendor_id
-            - jsonPath: $.revision
-            - jsonPath: $.tenant_id
+            - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
+            - jsonPath: $.VendorAdditionalDetails.revision
+            - jsonPath: $.VendorAdditionalDetails.tenantId
             - jsonPath: $.actor
             - jsonPath: $.action
-            - jsonPath: $.occurred_at
+            - jsonPath: $.occurredAt
     - version: 1.0
-      description: Append committed vendor update audit event
+      description: Persist vendor update, revision snapshot, and audit event
       fromTopic: update-vendor-additional-details
       isTransaction: true
       queryMaps:
+        - query: UPDATE eg_vendor_additional_details SET vendor_id = ?, tenant_id = ?, code = ?, name = ?, vendor_email = ?, contact_person = ?, vendor_mobile_number = ?, ifsc_code = ?, bank = ?, bank_account_number = ?, narration = ?, pan_no = ?, gst_tin_no = ?, gst_registered_state = ?, vendor_type = ?, registration_no = ?, entity_type = ?, correspondence_address_line1 = ?, correspondence_address_line2 = ?, correspondence_city = ?, correspondence_state = ?, correspondence_pin = ?, permanent_address_line1 = ?, permanent_address_line2 = ?, permanent_city = ?, permanent_state = ?, permanent_pin = ?, fax_number = ?, company_website_url = ?, previous_name = ?, blacklist_reason = ?, blacklist_order_reference = ?, application_number = ?, integration_mode = ?, approval_status = ?, status = ?, active = ?, epf_no = ?, esi_no = ?, revision = ?, configuration_version = ?, review_id = ?, submitted_by = ?, pending_snapshot = ?, published = ?, audit_created_by = ?, audit_last_modified_by = ?, audit_created_time = ?, audit_last_modified_time = ? WHERE vendor_additional_details_id = ? AND revision <= ?
+          basePath: VendorAdditionalDetails
+          jsonMaps:
+            - jsonPath: $.VendorAdditionalDetails.vendorId
+            - jsonPath: $.VendorAdditionalDetails.tenantId
+            - jsonPath: $.VendorAdditionalDetails.code
+            - jsonPath: $.VendorAdditionalDetails.name
+            - jsonPath: $.VendorAdditionalDetails.vendorEmail
+            - jsonPath: $.VendorAdditionalDetails.contactPerson
+            - jsonPath: $.VendorAdditionalDetails.vendorMobileNumber
+            - jsonPath: $.VendorAdditionalDetails.ifscCode
+            - jsonPath: $.VendorAdditionalDetails.bank
+            - jsonPath: $.VendorAdditionalDetails.bankAccountNumber
+            - jsonPath: $.VendorAdditionalDetails.narration
+            - jsonPath: $.VendorAdditionalDetails.panNo
+            - jsonPath: $.VendorAdditionalDetails.gstTinNo
+            - jsonPath: $.VendorAdditionalDetails.gstRegisteredState
+            - jsonPath: $.VendorAdditionalDetails.vendorType
+            - jsonPath: $.VendorAdditionalDetails.registrationNo
+            - jsonPath: $.VendorAdditionalDetails.entityType
+            - jsonPath: $.VendorAdditionalDetails.correspondenceAddressLine1
+            - jsonPath: $.VendorAdditionalDetails.correspondenceAddressLine2
+            - jsonPath: $.VendorAdditionalDetails.correspondenceCity
+            - jsonPath: $.VendorAdditionalDetails.correspondenceState
+            - jsonPath: $.VendorAdditionalDetails.correspondencePin
+            - jsonPath: $.VendorAdditionalDetails.permanentAddressLine1
+            - jsonPath: $.VendorAdditionalDetails.permanentAddressLine2
+            - jsonPath: $.VendorAdditionalDetails.permanentCity
+            - jsonPath: $.VendorAdditionalDetails.permanentState
+            - jsonPath: $.VendorAdditionalDetails.permanentPin
+            - jsonPath: $.VendorAdditionalDetails.faxNumber
+            - jsonPath: $.VendorAdditionalDetails.companyWebsiteUrl
+            - jsonPath: $.VendorAdditionalDetails.previousName
+            - jsonPath: $.VendorAdditionalDetails.blacklistReason
+            - jsonPath: $.VendorAdditionalDetails.blacklistOrderReference
+            - jsonPath: $.VendorAdditionalDetails.applicationNumber
+            - jsonPath: $.VendorAdditionalDetails.integrationMode
+            - jsonPath: $.VendorAdditionalDetails.approvalStatus
+            - jsonPath: $.VendorAdditionalDetails.status
+            - jsonPath: $.VendorAdditionalDetails.active
+            - jsonPath: $.VendorAdditionalDetails.epfNo
+            - jsonPath: $.VendorAdditionalDetails.esiNo
+            - jsonPath: $.VendorAdditionalDetails.revision
+            - jsonPath: $.VendorAdditionalDetails.configurationVersion
+            - jsonPath: $.VendorAdditionalDetails.reviewId
+            - jsonPath: $.VendorAdditionalDetails.submittedBy
+            - jsonPath: $.pendingSnapshot
+            - jsonPath: $.VendorAdditionalDetails.published
+            - jsonPath: $.VendorAdditionalDetails.createdBy
+            - jsonPath: $.VendorAdditionalDetails.lastModifiedBy
+            - jsonPath: $.VendorAdditionalDetails.createdTime
+            - jsonPath: $.VendorAdditionalDetails.lastModifiedTime
+            - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
+            - jsonPath: $.VendorAdditionalDetails.revision
+        - query: INSERT INTO eg_vendor_revision (vendor_id, revision, tenant_id, request_key, actor, action, remark, occurred_at, snapshot, request_body, sent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
+          basePath: $
+          jsonMaps:
+            - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
+            - jsonPath: $.VendorAdditionalDetails.revision
+            - jsonPath: $.VendorAdditionalDetails.tenantId
+            - jsonPath: $.requestId
+            - jsonPath: $.actor
+            - jsonPath: $.action
+            - jsonPath: $.comment
+            - jsonPath: $.occurredAt
+            - jsonPath: $.snapshot
+            - jsonPath: $.requestBody
+            - jsonPath: $.sent
         - query: INSERT INTO eg_vendor_audit (vendor_id, revision, tenant_id, actor, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (vendor_id, revision) DO NOTHING
           basePath: $
           jsonMaps:
-            - jsonPath: $.vendor_id
-            - jsonPath: $.revision
-            - jsonPath: $.tenant_id
+            - jsonPath: $.VendorAdditionalDetails.vendorAdditionalDetailsId
+            - jsonPath: $.VendorAdditionalDetails.revision
+            - jsonPath: $.VendorAdditionalDetails.tenantId
             - jsonPath: $.actor
             - jsonPath: $.action
-            - jsonPath: $.occurred_at
+            - jsonPath: $.occurredAt
