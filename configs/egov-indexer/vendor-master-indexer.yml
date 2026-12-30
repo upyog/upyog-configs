@@ -1,0 +1,23 @@
+ServiceMaps:
+ serviceName: vendor-management
+ version: 1.0.0
+ mappings:
+  - topic: save-vendor-master
+    configKey: INDEX
+    indexes:
+    - name: vendor-master-v1
+      type: vendormasters
+      id: $.vendorMasterId, $.tenantId
+      isBulk: false
+      timeStampField: $.lastModifiedTime
+      jsonPath: $.VendorMaster
+
+  - topic: update-vendor-master
+    configKey: INDEX
+    indexes:
+    - name: vendor-master-v1
+      type: vendormasters
+      id: $.vendorMasterId, $.tenantId
+      isBulk: false
+      timeStampField: $.lastModifiedTime
+      jsonPath: $.VendorMaster
